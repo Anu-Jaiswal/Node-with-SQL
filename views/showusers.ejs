@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All users</title>
+    <style> table , th, td { border: 1px, solid , black;} </style>
+</head>
+<body>
+    <form method="GET" action="/user/add">
+        <button>Add new</button>
+    </form>
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Email</th>
+            <th>Username</th>
+        </tr>
+        <% for(let user of users) { %>
+            <tr>
+                <td><%= user.ID %></td>
+                <td><%= user.EMAIL %></td>
+                <td><%= user.USERNAME %></td>
+                <td>
+                    <form method="GET" action="/user/<%=user.ID%>/edit">
+                        <button>Edit Username</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="POST" action="/user/<%=user.ID%>?_method=DELETE">
+                        <button>Delete</button>
+                    </form>
+                </td>
+            </tr>
+      <%  } %>
+    </table>
+</body>
+</html>
